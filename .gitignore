@@ -1,0 +1,37 @@
+# ---- Build output ----
+backend/target/
+frontend/dist/
+frontend/build.log
+*.class
+*.jar
+*.war
+
+# ---- Dependencies ----
+node_modules/
+frontend/node_modules/
+
+# ---- Logs & runtime files ----
+*.log
+*.pid
+logs/
+
+# ---- Environment & secrets ----
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# ---- IDE / OS ----
+.idea/
+.vscode/
+*.iml
+.classpath
+.project
+.settings/
+.DS_Store
+Thumbs.db
+
+# ---- Local databases / dumps ----
+*.sql.gz
+*.dump
