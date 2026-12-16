@@ -2,7 +2,7 @@
 
 **Bridge the gap between academic excellence and industry-ready practical coding skills.**
 
-SkillBridge AI is a full-stack, AI-assisted practical skill transformation platform for students. It measures the distance between *what a student knows* (theory) and *what a student can build* (practice), then guides them through a personalised roadmap of coding practice, simulations, code reviews and real-world projects — updating every score from genuine platform evidence.
+SkillBridge AI is a full-stack practical skill transformation platform for students, with optional AI assistance. It measures the distance between *what a student knows* (theory) and *what a student can build* (practice), then guides them through a personalised roadmap of coding practice, simulations, code reviews and real-world projects — updating every score from genuine platform evidence.
 
 Built with **React 19 + Vite + Tailwind CSS** on the frontend and **Java 21 + Spring Boot 3.5 + MySQL 8** on the backend, with optional live **OpenAI-compatible AI** and **Judge0** code execution integrations and clearly labelled deterministic demo fallbacks.
 
@@ -442,7 +442,7 @@ npm run build
 
 Production build succeeds (Vite 6; manual chunks for `vendor`, `charts`, `code-editor`, `icons`).
 
-### End-to-end verification performed in the build environment
+### End-to-end verification performed
 
 - Backend started against MySQL 8 and `/api/health` returned `UP`.
 - Full API sweep against the running jar with HTTP status assertions for every endpoint (auth, profile, dashboard, assessments, skill gap, roadmap, coding, mentor, projects, simulator, code review, readiness/reports, portfolio, admin, error cases and admin guards).
@@ -473,9 +473,9 @@ Public endpoints (no token): `POST /api/auth/register|login|forgot-password|rese
 
 ## Honest Limitations & Notes
 
-- **Live AI was not exercised in the build environment** — no `AI_API_KEY` was available. All AI-assisted features return clearly labelled deterministic demo output until you configure a key.
+- **Live AI was not exercised during verification** — no `AI_API_KEY` was available. All AI-assisted features return clearly labelled deterministic demo output until you configure a key.
 - **Live Judge0 execution was not exercised** — Docker was not installed and no Judge0 endpoint was available. Submissions are stored as `DEMO_NOT_EXECUTED` with static hints and no skill evidence until you configure `JUDGE0_BASE_URL`.
-- **Docker** is not installed in the build environment, so no container images/compose files were built or run. The application runs directly with Maven and Node.
+- **Docker** is not installed, so no container images/compose files were built or run. The application runs directly with Maven and Node.
 - **No email provider** is configured; forgot-password returns an explicitly labelled `devResetToken` (valid 30 minutes, stored in memory) and `devNotice`.
 - **Project evaluation never fetches GitHub repositories** — artefact URLs are validated for presence/format only, and the API/UI say so explicitly.
 - **Code Review runs no automated tests** — every review reports `automatedTestStatus: "NOT_RUN"`.
@@ -501,6 +501,6 @@ Public endpoints (no token): `POST /api/auth/register|login|forgot-password|rese
 | AI features still show "Demo AI" after setting a key | Restart the backend with `AI_API_KEY` set; check `GET /api/platform/status` for `aiLive: true`. |
 | Want a clean re-seed of demo data | Drop and recreate the `skillbridge` database (or delete all rows) and restart the backend with `SEED_DEMO_DATA=true`. |
 
-### Local build-environment note
+### Using a non-default MySQL port
 
-In the environment where this project was built and verified, MySQL 8 ran on a local instance at port **3307** with database `skillbridge` and user `skillbridge`, so the backend was started with `DB_PORT=3307` (the checked-in defaults remain `localhost:3306`, which is what a standard MySQL install uses).
+If MySQL runs on a port other than 3306, start the backend with `DB_PORT` set accordingly (for example `DB_PORT=3307`, with database `skillbridge` and user `skillbridge`). The checked-in defaults remain `localhost:3306`, which is what a standard MySQL install uses.
