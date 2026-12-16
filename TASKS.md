@@ -176,4 +176,4 @@ Last verification run: 2026-12-16 (Windows, JDK 24 runtime compiling with `--rel
 - [x] Project evaluation never fetches GitHub repositories; artefact links are only checked for presence and format.
 - [x] No automated test claims are made for user-submitted code in Code Review (`automatedTestStatus=NOT_RUN`).
 - [x] Frontend has no ESLint configuration (`npm run lint` is a placeholder); verification relied on `vite build` and browser console checks.
-- [x] Not initialised as a git repository (`.gitignore` is provided).
+- [x] Git repository initialised on branch `main` with an initial commit containing the full project (`.gitignore` excludes build output, dependencies, env files and logs); no remote is configured yet.

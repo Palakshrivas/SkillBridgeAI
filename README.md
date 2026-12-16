@@ -482,7 +482,7 @@ Public endpoints (no token): `POST /api/auth/register|login|forgot-password|rese
 - **Rate limits and reset tokens are in-memory** — per-instance; use a shared store (e.g. Redis) if you scale to multiple backend replicas.
 - **Roadmap progress ≠ skill evidence** — completing roadmap activities does not change skill scores.
 - **Frontend lint** — no ESLint configuration; verification relies on `vite build` and browser console checks.
-- **Git** — the folder is not initialised as a git repository; `.gitignore` is provided.
+- **Git** — the project is initialised as a git repository on branch `main` with an initial commit; no remote is configured yet.
 - **Demo student's roadmap progress** is 0% / 15 activities, and the seeded coding submission is not counted as solved (`codingSolved: 0`).
 
 ---
