@@ -62,7 +62,7 @@ export default function LoginPage() {
         </>
       }
     >
-      <form onSubmit={submit} className="space-y-5" noValidate>
+      <form onSubmit={submit} className="space-y-4" noValidate>
         {location.state?.notice && !error && <Alert tone="info">{location.state.notice}</Alert>}
         {error && (
           <Alert tone="error">
@@ -93,7 +93,7 @@ export default function LoginPage() {
             <label className="label !mb-0" htmlFor="password">
               Password
             </label>
-            <Link to="/forgot-password" className="text-xs font-medium text-brand-600 hover:underline dark:text-brand-400">
+            <Link to="/forgot-password" className="link text-xs">
               Forgot password?
             </Link>
           </div>
@@ -110,7 +110,7 @@ export default function LoginPage() {
             />
             <button
               type="button"
-              className="absolute inset-y-0 right-0 flex items-center px-3.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+              className="absolute inset-y-0 right-0 flex items-center px-3.5 text-slate-500 transition hover:text-slate-300"
               onClick={() => setShowPassword((v) => !v)}
               aria-label={showPassword ? 'Hide password' : 'Show password'}
             >
@@ -125,9 +125,9 @@ export default function LoginPage() {
         </button>
       </form>
 
-      <div className="mt-7 rounded-2xl border border-slate-200 bg-white/70 p-4 dark:border-slate-800 dark:bg-slate-900/60">
-        <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Seeded demo accounts</p>
-        <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+      <div className="mt-6 rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-400">Seeded demo accounts</p>
+        <p className="mt-1.5 text-[11.5px] leading-5 text-slate-400">
           Labelled demo data for showcasing the platform. The demo journey was produced by deterministic demo engines
           {aiLive ? '' : ' (no live AI provider is configured)'}.
         </p>
@@ -135,27 +135,27 @@ export default function LoginPage() {
           <button
             type="button"
             onClick={() => fillDemo('demo.student@skillbridge.ai', 'Demo@1234')}
-            className="flex items-start gap-2.5 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-left transition hover:border-brand-300 hover:bg-brand-50/50 dark:border-slate-700 dark:bg-slate-900 dark:hover:border-brand-500/50 dark:hover:bg-brand-500/10"
+            className="flex items-start gap-2.5 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-3 text-left transition hover:border-brand-400/40 hover:bg-brand-500/10"
           >
-            <Users className="mt-0.5 h-4 w-4 shrink-0 text-brand-600 dark:text-brand-400" />
+            <Users className="mt-0.5 h-4 w-4 shrink-0 text-brand-300" />
             <span>
-              <span className="block text-sm font-semibold text-slate-800 dark:text-slate-100">Demo Student</span>
-              <span className="block text-[11px] text-slate-500 dark:text-slate-400">demo.student@skillbridge.ai</span>
+              <span className="block text-[13.5px] font-semibold text-slate-100">Demo Student</span>
+              <span className="block text-[11px] text-slate-400">demo.student@skillbridge.ai</span>
             </span>
           </button>
           <button
             type="button"
             onClick={() => fillDemo('admin@skillbridge.ai', 'Admin@1234')}
-            className="flex items-start gap-2.5 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-left transition hover:border-brand-300 hover:bg-brand-50/50 dark:border-slate-700 dark:bg-slate-900 dark:hover:border-brand-500/50 dark:hover:bg-brand-500/10"
+            className="flex items-start gap-2.5 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-3 text-left transition hover:border-violet-400/40 hover:bg-violet-500/10"
           >
-            <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-violet-600 dark:text-violet-400" />
+            <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-violet-300" />
             <span>
-              <span className="block text-sm font-semibold text-slate-800 dark:text-slate-100">Administrator</span>
-              <span className="block text-[11px] text-slate-500 dark:text-slate-400">admin@skillbridge.ai</span>
+              <span className="block text-[13.5px] font-semibold text-slate-100">Administrator</span>
+              <span className="block text-[11px] text-slate-400">admin@skillbridge.ai</span>
             </span>
           </button>
         </div>
-        <p className="mt-2.5 text-[11px] text-slate-400">Click a card to prefill the form — passwords are Demo@1234 and Admin@1234.</p>
+        <p className="mt-2.5 text-[11px] text-slate-500">Click a card to prefill the form — passwords are Demo@1234 and Admin@1234.</p>
       </div>
     </AuthShell>
   );

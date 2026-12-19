@@ -1,101 +1,142 @@
-import { Activity, Bot, Moon, Sparkles, Sun, Target, Briefcase } from 'lucide-react';
+import { Activity, Bot, Briefcase, CheckCircle2, ShieldCheck, Sparkles, Target } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { useTheme } from '../../context/ThemeContext.jsx';
 
 const HIGHLIGHTS = [
   {
     icon: Target,
     title: 'Skill Gap Analyzer',
-    text: 'See the distance between what you know in theory and what you can actually build — measured from real evidence.',
+    text: 'Measure the real gap between theory and what you can actually build.',
   },
   {
     icon: Bot,
     title: 'AI Coding Mentor',
-    text: 'Debug, get progressive hints and improve your code with a mentor that guides instead of handing over answers.',
+    text: 'Debug your code with progressive hints instead of handed-over answers.',
   },
   {
     icon: Briefcase,
     title: 'Real-World Project Engine',
-    text: 'Generate industry-style projects, track milestones and get an honest evaluation of what you shipped.',
+    text: 'Ship industry-style projects with milestones and honest evaluation.',
   },
 ];
 
 export default function AuthShell({ title, subtitle, children, footer }) {
-  const { theme, toggleTheme } = useTheme();
   return (
-    <div className="flex min-h-screen bg-slate-50 dark:bg-slate-950">
-      {/* Brand / marketing panel */}
-      <aside className="relative hidden w-[46%] max-w-[620px] flex-col justify-between overflow-hidden bg-gradient-to-br from-brand-700 via-brand-800 to-violet-900 px-10 py-12 text-white lg:flex xl:px-14">
-        <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-violet-500/30 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-32 -left-20 h-96 w-96 rounded-full bg-brand-400/20 blur-3xl" />
+    <div className="auth-surface dark relative min-h-screen overflow-hidden bg-[#070a15] text-slate-100">
+      {/* Ambient background */}
+      <div className="auth-backdrop pointer-events-none absolute inset-0" />
+      <div className="auth-grid pointer-events-none absolute inset-0" />
+      <div className="pointer-events-none absolute -left-48 top-1/3 h-[460px] w-[460px] rounded-full bg-brand-600/25 blur-[140px]" />
+      <div className="pointer-events-none absolute -right-40 -bottom-24 h-[420px] w-[420px] rounded-full bg-violet-600/20 blur-[140px]" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand-400/40 to-transparent" />
 
-        <div className="relative">
-          <Link to="/" className="inline-flex items-center gap-3">
-            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white/15 ring-1 ring-white/25 backdrop-blur">
-              <Activity className="h-6 w-6" strokeWidth={2.5} />
+      <div className="relative mx-auto flex min-h-screen w-full max-w-[1560px]">
+        {/* Brand / marketing panel */}
+        <aside className="auth-aside hidden w-[45%] max-w-[720px] flex-col overflow-y-auto border-r border-white/[0.06] px-8 py-8 md:flex lg:w-[48%] lg:px-12 lg:py-10 xl:w-[52%] xl:px-16 xl:py-12">
+          <Link to="/login" className="inline-flex w-fit shrink-0 items-center gap-3">
+            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-500 to-violet-500 text-white shadow-glow ring-1 ring-white/20">
+              <Activity className="h-5 w-5" strokeWidth={2.5} />
             </span>
-            <span className="text-lg font-bold tracking-tight">
-              SkillBridge <span className="text-brand-200">AI</span>
+            <span className="text-[17px] font-bold tracking-tight">
+              SkillBridge <span className="text-brand-300">AI</span>
             </span>
           </Link>
 
-          <h1 className="mt-14 max-w-md text-4xl font-bold leading-[1.15] tracking-tight xl:text-[42px]">
-            Turn what you know into what you can <span className="bg-gradient-to-r from-brand-200 to-violet-200 bg-clip-text text-transparent">prove.</span>
-          </h1>
-          <p className="mt-4 max-w-md text-base leading-relaxed text-brand-100/85">
-            A career-readiness platform for students: evidence-based skill diagnostics, guided coding practice and real project experience — not vanity scores.
-          </p>
+          <div className="flex flex-1 flex-col justify-center py-6">
+            <div className="max-w-[600px]">
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-200">
+              <Sparkles className="h-3.5 w-3.5" />
+              Career readiness platform
+            </span>
 
-          <ul className="mt-10 space-y-5">
-            {HIGHLIGHTS.map(({ icon: Icon, title: t, text }) => (
-              <li key={t} className="flex gap-3.5">
-                <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/10 ring-1 ring-white/15">
-                  <Icon className="h-[18px] w-[18px]" />
-                </span>
-                <div>
-                  <p className="text-sm font-semibold">{t}</p>
-                  <p className="mt-0.5 max-w-sm text-[13px] leading-relaxed text-brand-100/75">{text}</p>
+            <h1 className="mt-5 text-[clamp(2rem,3.2vw,3.4rem)] font-extrabold leading-[1.07] tracking-[-0.035em]">
+              Turn what you know into what you can{' '}
+              <span className="bg-gradient-to-r from-brand-300 via-violet-300 to-fuchsia-300 bg-clip-text text-transparent">
+                prove.
+              </span>
+            </h1>
+
+            <p className="mt-4 max-w-[500px] text-[15px] leading-7 text-slate-400">
+              Evidence-based skill diagnostics, guided coding practice and real project experience — not vanity scores.
+            </p>
+
+            <div className="mt-7 space-y-2.5">
+              {HIGHLIGHTS.map(({ icon: Icon, title: t, text }) => (
+                <div
+                  key={t}
+                  className="group flex gap-3.5 rounded-2xl border border-white/[0.07] bg-white/[0.025] p-3.5 transition duration-200 hover:border-brand-400/30 hover:bg-white/[0.05]"
+                >
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500/25 to-violet-500/20 text-brand-200 ring-1 ring-inset ring-white/10">
+                    <Icon className="h-[17px] w-[17px]" />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-[13.5px] font-semibold text-slate-100">{t}</p>
+                    <p className="mt-0.5 line-clamp-2 text-[12.5px] leading-5 text-slate-400">{text}</p>
+                  </div>
                 </div>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <p className="relative mt-10 flex items-center gap-2 text-xs text-brand-100/70">
-          <Sparkles className="h-3.5 w-3.5" />
-          Every score is derived from activities you actually complete on the platform.
-        </p>
-      </aside>
-
-      {/* Form panel */}
-      <main className="relative flex flex-1 flex-col justify-center px-5 py-10 sm:px-10">
-        <button
-          type="button"
-          onClick={toggleTheme}
-          className="absolute right-4 top-4 rounded-xl p-2.5 text-slate-500 hover:bg-slate-100 hover:text-slate-700 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-200"
-          aria-label="Toggle theme"
-          title={theme === 'dark' ? 'Light theme' : 'Dark theme'}
-        >
-          {theme === 'dark' ? <Sun className="h-[18px] w-[18px]" /> : <Moon className="h-[18px] w-[18px]" />}
-        </button>
-
-        <div className="mx-auto w-full max-w-md">
-          <div className="mb-8 flex items-center gap-3 lg:hidden">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500 to-violet-600 text-white shadow-glow">
-              <Activity className="h-5 w-5" strokeWidth={2.5} />
-            </span>
-            <span className="text-base font-bold tracking-tight text-slate-900 dark:text-white">
-              SkillBridge <span className="text-brand-600 dark:text-brand-400">AI</span>
-            </span>
+              ))}
+            </div>
+            </div>
           </div>
 
-          <h2 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-3xl">{title}</h2>
-          {subtitle && <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">{subtitle}</p>}
+          <div className="hidden flex-wrap items-center gap-x-6 gap-y-2 border-t border-white/[0.06] pt-5 text-[11px] text-slate-500 lg:flex">
+            <span className="flex items-center gap-1.5">
+              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400/80" />
+              Evidence-based scoring
+            </span>
+            <span className="flex items-center gap-1.5">
+              <ShieldCheck className="h-3.5 w-3.5 text-brand-300/80" />
+              BCrypt + JWT security
+            </span>
+            <span className="ml-auto">SkillBridge AI v1.0</span>
+          </div>
+        </aside>
 
-          <div className="mt-8">{children}</div>
-          {footer && <div className="mt-6 text-center text-sm text-slate-500 dark:text-slate-400">{footer}</div>}
-        </div>
-      </main>
+        {/* Form panel */}
+        <main className="relative flex flex-1 items-center justify-center px-4 py-6 sm:px-7 sm:py-8 lg:px-12 lg:py-10">
+          <div className="auth-rise w-full max-w-[560px]">
+            <div className="mb-6 flex items-center gap-3 md:hidden">
+              <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-500 to-violet-500 text-white shadow-glow ring-1 ring-white/20">
+                <Activity className="h-5 w-5" strokeWidth={2.5} />
+              </span>
+              <div>
+                <span className="block text-[17px] font-bold tracking-tight text-white">
+                  SkillBridge <span className="text-brand-300">AI</span>
+                </span>
+                <span className="block text-[11px] text-slate-400">Career readiness platform</span>
+              </div>
+            </div>
+
+            <div className="relative overflow-hidden rounded-[26px] border border-white/10 bg-white/[0.045] p-6 shadow-[0_30px_90px_-38px_rgba(2,6,23,0.95)] backdrop-blur-2xl sm:p-7">
+              <span className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-brand-400/70 to-transparent" />
+              <span className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-brand-500/15 blur-3xl" />
+
+              <div className="relative mb-5">
+                <div className="flex items-center justify-between gap-4">
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-300">
+                    Account access
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/25 bg-emerald-400/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-emerald-300">
+                    <ShieldCheck className="h-3 w-3" />
+                    Secure
+                  </span>
+                </div>
+                <h2 className="mt-2.5 text-[clamp(1.75rem,2.6vw,2.15rem)] font-bold leading-tight tracking-[-0.025em] text-white">
+                  {title}
+                </h2>
+                {subtitle && <p className="mt-2 text-[14px] leading-6 text-slate-400">{subtitle}</p>}
+              </div>
+
+              <div className="relative">{children}</div>
+            </div>
+
+            {footer && <div className="mt-5 text-center text-[14px] text-slate-400">{footer}</div>}
+
+            <p className="mt-3 text-center text-[11px] leading-5 text-slate-600">
+              Protected by BCrypt password hashing and short-lived JWT sessions.
+            </p>
+          </div>
+        </main>
+      </div>
     </div>
   );
 }
